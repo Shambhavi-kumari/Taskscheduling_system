@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ProManage — Login</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Outfit:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#0b0e14;--bg2:#111520;--bg3:#181d2a;--border:#1e2535;--border2:#2a3347;
+  --text:#e2e8f0;--muted:#64748b;--accent:#00d4aa;--red:#ef4444;--green:#22c55e;
+  --gold:#f5c518;--font-head:'Syne',sans-serif;--font-body:'Outfit',sans-serif;--font-mono:'DM Mono',monospace;
+}
+html,body{height:100%;background:var(--bg);color:var(--text);font-family:var(--font-body);}
+
+/* ── BACKGROUND GRID ── */
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:linear-gradient(rgba(0,212,170,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,170,.03) 1px,transparent 1px);
+  background-size:40px 40px;pointer-events:none;
+}
+
+/* ── GLOW ORBS ── */
+.orb{position:fixed;border-radius:50%;filter:blur(80px);pointer-events:none;opacity:.4;}
+.orb1{width:400px;height:400px;background:radial-gradient(circle,rgba(0,212,170,.25),transparent 70%);top:-100px;right:-100px;}
+.orb2{width:300px;height:300px;background:radial-gradient(circle,rgba(99,102,241,.2),transparent 70%);bottom:-80px;left:-80px;}
+
+/* ── LAYOUT ── */
+.wrapper{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;position:relative;z-index:1;}
+
+/* ── AUTH CARD ── */
+.auth-card{width:100%;max-width:440px;background:var(--bg2);border:1px solid var(--border);border-radius:20px;padding:48px 44px;position:relative;overflow:hidden;}
+.auth-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);}
+
+/* ── LOGO ── */
+.logo{text-align:center;margin-bottom:40px;}
+.logo-mark{font-family:var(--font-head);font-size:26px;font-weight:800;color:var(--accent);letter-spacing:-0.5px;}
+.logo-sub{font-size:11px;color:var(--muted);font-family:var(--font-mono);margin-top:6px;letter-spacing:1px;}
+
+/* ── TABS ── */
+.tabs{display:flex;background:var(--bg3);border-radius:10px;padding:4px;margin-bottom:32px;border:1px solid var(--border);}
+.tab{flex:1;padding:10px;border-radius:7px;font-weight:600;font-size:13px;cursor:pointer;text-align:center;color:var(--muted);border:none;background:transparent;transition:all .2s;font-family:var(--font-body);}
+.tab.active{background:var(--accent);color:#0b0e14;}
+
+/* ── FORM ── */
+.form-group{margin-bottom:20px;}
+label{display:block;font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.6px;text-transform:uppercase;font-family:var(--font-mono);margin-bottom:7px;}
+input[type=text],input[type=password]{
+  width:100%;background:var(--bg3);border:1px solid var(--border2);border-radius:10px;
+  padding:13px 16px;color:var(--text);font-family:var(--font-body);font-size:14px;
+  transition:border-color .18s,box-shadow .18s;outline:none;
+}
+input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,212,170,.08);}
+input::placeholder{color:var(--muted);}
+
+/* ── BUTTON ── */
+.btn-login{
+  width:100%;padding:14px;border-radius:10px;font-family:var(--font-body);font-weight:700;
+  font-size:15px;cursor:pointer;border:none;background:var(--accent);color:#0b0e14;
+  transition:all .2s;margin-top:8px;display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.btn-login:hover{background:#00b894;transform:translateY(-1px);box-shadow:0 8px 24px rgba(0,212,170,.25);}
+.btn-login:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none;}
+
+/* ── ERROR / SUCCESS ── */
+.message{border-radius:8px;padding:12px 16px;font-size:13px;font-weight:500;margin-bottom:20px;display:none;}
+.message.error{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3);color:#ef4444;display:block;}
+.message.success{background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.3);color:#22c55e;display:block;}
+
+/* ── DEFAULT ACCOUNTS ── */
+.demo-accounts{margin-top:28px;padding:16px;background:var(--bg3);border-radius:10px;border:1px solid var(--border);}
+.demo-title{font-size:11px;color:var(--muted);font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.6px;margin-bottom:10px;}
+.demo-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);font-size:13px;}
+.demo-row:last-child{border-bottom:none;}
+.demo-role{font-family:var(--font-mono);font-size:10px;padding:2px 7px;border-radius:4px;font-weight:700;}
+.demo-role.admin{background:rgba(0,212,170,.15);color:var(--accent);}
+.demo-role.viewer{background:rgba(100,116,139,.15);color:var(--muted);}
+.demo-creds{font-family:var(--font-mono);font-size:11px;color:var(--muted);}
+.demo-btn{background:transparent;border:1px solid var(--border2);border-radius:5px;padding:3px 8px;font-size:11px;color:var(--muted);cursor:pointer;font-family:var(--font-mono);transition:all .15s;}
+.demo-btn:hover{border-color:var(--accent);color:var(--accent);}
+
+/* ── SPIN ── */
+.spin{display:inline-block;width:16px;height:16px;border:2px solid rgba(11,14,20,.4);border-top-color:#0b0e14;border-radius:50%;animation:rotate .7s linear infinite;}
+@keyframes rotate{to{transform:rotate(360deg)}}
+
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.auth-card{animation:fadeIn .4s ease;}
+</style>
+</head>
+<body>
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+
+<div class="wrapper">
+  <div class="auth-card">
+
+    <div class="logo">
+      <div class="logo-mark">ProManage</div>
+      <div class="logo-sub">AI TASK SCHEDULING SYSTEM</div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <button class="tab active" id="tab-login"    onclick="showTab('login')">Sign In</button>
+      <button class="tab"        id="tab-register" onclick="showTab('register')">Register</button>
+    </div>
+
+    <!-- Message area -->
+    <div class="message" id="msg"></div>
+
+    <!-- ── LOGIN FORM ── -->
+    <div id="form-login">
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" id="l-username" placeholder="Enter your username" autocomplete="username" />
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="l-password" placeholder="Enter your password" autocomplete="current-password" />
+      </div>
+      <button class="btn-login" id="btn-login" onclick="doLogin()">
+        Sign In to ProManage
+      </button>
+    </div>
+
+    <!-- ── REGISTER FORM ── -->
+    <div id="form-register" style="display:none;">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="r-fullname" placeholder="e.g. Priya Sharma" />
+      </div>
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" id="r-username" placeholder="Choose a username" autocomplete="username" />
+      </div>
+      <div class="form-group">
+        <label>Password <span style="color:var(--muted);text-transform:none;font-weight:400;">(min 6 chars)</span></label>
+        <input type="password" id="r-password" placeholder="Choose a password" autocomplete="new-password" />
+      </div>
+      <button class="btn-login" id="btn-register" onclick="doRegister()">
+        Create Account
+      </button>
+      <div style="margin-top:12px;font-size:12px;color:var(--muted);text-align:center;">
+        New accounts are created with <strong style="color:var(--text);">Viewer</strong> role.
+      </div>
+    </div>
+
+    <!-- Default accounts info -->
+    <div class="demo-accounts">
+      <div class="demo-title">Default Accounts</div>
+      <div class="demo-row">
+        <span class="demo-role admin">ADMIN</span>
+        <span class="demo-creds">admin / admin123</span>
+        <button class="demo-btn" onclick="fillLogin('admin','admin123')">Use</button>
+      </div>
+      <div class="demo-row">
+        <span class="demo-role viewer">VIEWER</span>
+        <span class="demo-creds">viewer / viewer123</span>
+        <button class="demo-btn" onclick="fillLogin('viewer','viewer123')">Use</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function showTab(name) {
+  document.getElementById('form-login').style.display    = name==='login'    ? '' : 'none';
+  document.getElementById('form-register').style.display = name==='register' ? '' : 'none';
+  document.getElementById('tab-login').classList.toggle('active',    name==='login');
+  document.getElementById('tab-register').classList.toggle('active', name==='register');
+  setMsg('','');
+}
+
+function setMsg(text, type) {
+  const el = document.getElementById('msg');
+  el.textContent = text;
+  el.className = text ? `message ${type}` : 'message';
+}
+
+function fillLogin(u, p) {
+  showTab('login');
+  document.getElementById('l-username').value = u;
+  document.getElementById('l-password').value = p;
+  document.getElementById('l-password').focus();
+}
+
+async function doLogin() {
+  const username = document.getElementById('l-username').value.trim();
+  const password = document.getElementById('l-password').value;
+  if (!username || !password) { setMsg('Please enter username and password.', 'error'); return; }
+
+  const btn = document.getElementById('btn-login');
+  btn.innerHTML = '<span class="spin"></span> Signing in…';
+  btn.disabled = true;
+  setMsg('','');
+
+  try {
+    const res = await fetch('/auth/login', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({username, password})
+    });
+    const data = await res.json();
+    if (!res.ok) { setMsg(data.error || 'Login failed', 'error'); return; }
+
+    // Store user info in sessionStorage for the main app
+    sessionStorage.setItem('user', JSON.stringify(data));
+    window.location.href = '/';
+  } catch(e) {
+    setMsg('Cannot connect to server. Make sure the app is running.', 'error');
+  } finally {
+    btn.innerHTML = 'Sign In to ProManage';
+    btn.disabled = false;
+  }
+}
+
+async function doRegister() {
+  const fullName = document.getElementById('r-fullname').value.trim();
+  const username = document.getElementById('r-username').value.trim();
+  const password = document.getElementById('r-password').value;
+
+  if (!username || !password) { setMsg('Username and password are required.', 'error'); return; }
+  if (password.length < 6)    { setMsg('Password must be at least 6 characters.', 'error'); return; }
+
+  const btn = document.getElementById('btn-register');
+  btn.innerHTML = '<span class="spin"></span> Creating account…';
+  btn.disabled = true;
+  setMsg('','');
+
+  try {
+    const res = await fetch('/auth/register', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({username, password, fullName})
+    });
+    const data = await res.json();
+    if (!res.ok) { setMsg(data.error || 'Registration failed', 'error'); return; }
+    setMsg('✓ ' + data.message, 'success');
+    // Auto-switch to login after 1.5s
+    setTimeout(() => { showTab('login'); document.getElementById('l-username').value = username; }, 1500);
+  } catch(e) {
+    setMsg('Cannot connect to server.', 'error');
+  } finally {
+    btn.innerHTML = 'Create Account';
+    btn.disabled = false;
+  }
+}
+
+// Allow Enter key to submit
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter') {
+    if (document.getElementById('form-login').style.display !== 'none') doLogin();
+    else doRegister();
+  }
+});
+</script>
+</body>
+</html>
